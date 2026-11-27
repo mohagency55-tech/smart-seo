@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart SEO | لوحة التحكم</title>
+<style>
+:root {
+  --navy:#17243A;
+  --navy2:#22334E;
+  --teal:#25B99A;
+  --bg:#F4F7FA;
+  --white:#FFFFFF;
+  --text:#243247;
+  --muted:#8995A5;
+  --border:#E8EDF2;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+.app{display:flex;min-height:100vh}
+.sidebar{
+  width:255px;background:var(--navy);color:white;
+  padding:25px 16px;flex-shrink:0;
+}
+.logo{display:flex;align-items:center;gap:12px;margin:0 8px 42px}
+.logo-icon{
+  width:42px;height:42px;background:var(--teal);
+  border-radius:12px;display:grid;place-items:center;
+  font-size:23px;font-weight:bold;
+}
+.logo h2{font-size:20px;margin:0}
+.logo small{display:block;color:#AAB7C8;font-size:11px;margin-top:5px}
+.menu-title{font-size:11px;color:#8190A5;margin:22px 12px 10px}
+.nav{
+  display:flex;align-items:center;gap:12px;
+  padding:13px 14px;border-radius:10px;margin:5px 0;
+  color:#C4CEDA;cursor:pointer;font-size:14px;
+  transition:.2s;
+}
+.nav:hover,.nav.active{background:#293C55;color:white}
+.nav.active{border-right:3px solid var(--teal)}
+.nav-icon{font-size:18px;width:22px;text-align:center}
+.sidebar-bottom{
+  margin-top:55px;padding:15px;border-radius:12px;
+  background:#22334E;font-size:12px;color:#C5D0DE;line-height:1.8;
+}
+.sidebar-bottom strong{color:var(--teal)}
+.main{flex:1;min-width:0}
+.topbar{
+  height:75px;background:white;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 35px;
+}
+.topbar-title{font-size:14px;color:var(--muted)}
+.top-actions{display:flex;align-items:center;gap:15px}
+.lang{
+  border:1px solid var(--border);background:white;
+  padding:9px 13px;border-radius:8px;cursor:pointer;color:var(--text)
+}
+.avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:#E2F7F1;color:#16866F;
+  display:grid;place-items:center;font-weight:bold;
+}
+.content{padding:32px 35px;max-width:1400px;margin:auto}
+.welcome{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:15px;margin-bottom:27px;flex-wrap:wrap;
+}
+h1{font-size:25px;margin:0 0 9px;color:var(--navy)}
+.subtitle{font-size:13px;color:var(--muted);margin:0}
+.status{
+  background:#E5F8F2;color:#16866F;border-radius:20px;
+  padding:8px 13px;font-size:12px;
+}
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:17px;margin-bottom:28px;
+}
+.card{
+  background:white;border:1px solid var(--border);
+  border-radius:14px;padding:21px;
+}
+.stat-top{display:flex;justify-content:space-between;align-items:center}
+.stat-icon{
+  width:42px;height:42px;border-radius:12px;
+  background:#E8F8F4;display:grid;place-items:center;font-size:20px;
+}
+.stat-number{font-size:27px;font-weight:bold;color:var(--navy);margin:16px 0 6px}
+.stat-label{font-size:12px;color:var(--muted)}
+.section-heading{
+  display:flex;justify-content:space-between;align-items:center;
+  margin:28px 0 15px;gap:10px;
+}
+.section-heading h2{font-size:17px;margin:0;color:var(--navy)}
+.section-heading span{font-size:12px;color:var(--muted)}
+.tools{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:17px;
+}
+.tool{
+  background:white;border:1px solid var(--border);
+  border-radius:14px;padding:22px;cursor:pointer;
+  transition:.2s;
+}
+.tool:hover{transform:translateY(-3px);border-color:var(--teal)}
+.tool-icon{
+  width:46px;height:46px;border-radius:13px;
+  display:grid;place-items:center;background:#E8F8F4;
+  font-size:22px;margin-bottom:17px;
+}
+.tool h3{font-size:15px;margin:0 0 9px;color:var(--navy)}
+.tool p{font-size:12px;color:var(--muted);line-height:1.8;margin:0 0 17px}
+.tool a{font-size:12px;color:#15977D;font-weight:bold}
+.panel{
+  display:none;background:white;border:1px solid var(--border);
+  border-radius:14px;padding:25px;margin-top:20px;
+}
+.panel.show{display:block}
+.panel h2{font-size:19px;color:var(--navy);margin:0 0 10px}
+.panel p{font-size:13px;color:var(--muted);line-height:1.8}
+.field{margin:18px 0}
+.field label{display:block;font-size:13px;margin-bottom:9px;font-weight:bold}
+.field input,.field textarea{
+  width:100%;padding:13px;border:1px solid var(--border);
+  border-radius:9px;font-family:inherit;font-size:13px;
+  outline:none;background:#FCFDFE;
+}
+.field input:focus,.field textarea:focus{border-color:var(--teal)}
+.field textarea{min-height:100px;resize:vertical}
+.primary{
+  border:0;background:var(--teal);color:white;
+  border-radius:9px;padding:13px 22px;font-family:inherit;
+  font-weight:bold;cursor:pointer;
+}
+.primary:hover{background:#169E83}
+.result{
+  display:none;margin-top:18px;padding:17px;
+  border-radius:10px;background:#EAF8F4;color:#167D69;
+  font-size:13px;line-height:1.8;
+}
+.footer{text-align:center;color:#A0AAB6;font-size:11px;padding:35px 10px}
+.mobile-menu{display:none;border:0;background:none;font-size:23px;cursor:pointer}
+@media(max-width:1000px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .tools{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+  .sidebar{
+    position:fixed;right:-270px;top:0;bottom:0;z-index:10;
+    transition:.25s;box-shadow:0 0 25px #0002;
+  }
+  .sidebar.open{right:0}
+  .topbar{padding:0 17px;height:65px}
+  .mobile-menu{display:block}
+  .content{padding:25px 16px}
+  .stats{gap:10px}
+  .card{padding:15px}
+  .tools{grid-template-columns:1fr}
+  h1{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <div class="logo-icon">S</div>
+      <div>
+        <h2>Smart SEO</h2>
+        <small>ذكاء تحسين محركات البحث</small>
+      </div>
+    </div>
+
+    <div class="menu-title">القائمة الرئيسية</div>
+    <div class="nav active" data-page="home"><span class="nav-icon">▦</span> لوحة التحكم</div>
+    <div class="nav" data-page="products"><span class="nav-icon">⌕</span> تحليل المنتجات</div>
+    <div class="nav" data-page="writer"><span class="nav-icon">✦</span> كاتب SEO الذكي</div>
+    <div class="nav" data-page="categories"><span class="nav-icon">▤</span> تحليل التصنيفات</div>
+
+    <div class="menu-title">إعدادات التطبيق</div>
+    <div class="nav" data-page="settings"><span class="nav-icon">⚙</span> الإعدادات</div>
+
+    <div class="sidebar-bottom">
+      <strong>Smart SEO</strong><br>
+      أدوات ذكية لمساعدة متجرك على تحسين ظهوره في محركات البحث.
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="top-actions">
+        <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+        <span class="topbar-title">تطبيق تحسين محركات البحث</span>
+      </div>
+      <div class="top-actions">
+        <button class="lang" onclick="alert('سيتم تفعيل اللغة الإنجليزية في المرحلة القادمة')">English</button>
+        <div class="avatar">S</div>
+      </div>
+    </header>
+
+    <div class="content">
+      <section id="home" class="page">
+        <div class="welcome">
+          <div>
+            <h1>مرحباً بك في Smart SEO 👋</h1>
+            <p class="subtitle">ابدأ بتحسين ظهور منتجاتك ومتجرك في نتائج محركات البحث.</p>
+          </div>
+          <span class="status">● واجهة تجريبية</span>
+        </div>
+
+        <div class="stats">
+          <div class="card">
+            <div class="stat-top"><span class="stat-label">منتجات المتجر</span><span class="stat-icon">📦</span></div>
+            <div class="stat-number">--</div>
+            <div class="stat-label">بانتظار ربط متجر سلة</div>
+          </div>
+          <div class="card">
+            <div class="stat-top"><span class="stat-label">منتجات تم تحليلها</span><span class="stat-icon">🔍</span></div>
+            <div class="stat-number">0</div>
+            <div class="stat-label">ستظهر نتائج التحليل هنا</div>
+          </div>
+          <div class="card">
+            <div class="stat-top"><span class="stat-label">متوسط SEO Score</span><span class="stat-icon">📈</span></div>
+            <div class="stat-number">--</div>
+            <div class="stat-label">بعد بدء تحليل المنتجات</div>
+          </div>
+          <div class="card">
+            <div class="stat-top"><span class="stat-label">تحتاج إلى تحسين</span><span class="stat-icon">⚡</span></div>
+            <div class="stat-number">--</div>
+            <div class="stat-label">ستظهر بعد ربط المتجر</div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <h2>أدوات تحسين SEO</h2>
+          <span>اختر الأداة التي تحتاجها</span>
+        </div>
+
+        <div class="tools">
+          <div class="tool" onclick="showPage('products')">
+            <div class="tool-icon">🔎</div>
+            <h3>تحليل SEO للمنتجات</h3>
+            <p>راجع عنوان المنتج والوصف والكلمات المفتاحية واكتشف فرص التحسين.</p>
+            <a>ابدأ التحليل ←</a>
+          </div>
+          <div class="tool" onclick="showPage('writer')">
+            <div class="tool-icon">✨</div>
+            <h3>كاتب SEO الذكي</h3>
+            <p>جهّز عناوين وأوصاف منتجات محسّنة لمحركات البحث.</p>
+            <a>إنشاء محتوى ←</a>
+          </div>
+          <div class="tool" onclick="showPage('categories')">
+            <div class="tool-icon">📂</div>
+            <h3>تحليل تصنيفات المتجر</h3>
+            <p>حسّن صفحات الأقسام والوصف والكلمات المفتاحية.</p>
+            <a>تحليل التصنيفات ←</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="products" class="page panel">
+        <h2>تحليل SEO للمنتجات</h2>
+        <p>أدخل بيانات المنتج للبدء في تجهيز تجربة التحليل.</p>
+        <div class="field">
+          <label>اسم المنتج</label>
+          <input id="productName" placeholder="مثال: جهاز قياس ضغط الدم">
+        </div>
+        <div class="field">
+          <label>وصف المنتج</label>
+          <textarea id="productDesc" placeholder="اكتب وصف المنتج هنا..."></textarea>
+        </div>
+        <button class="primary" onclick="demoAnalysis()">تحليل المنتج</button>
+        <div class="result" id="analysisResult">هذه نسخة تصميم أولية. محرك تحليل SEO الحقيقي وربط بيانات سلة سيتم تنفيذهما في المرحلة التالية.</div>
+      </section>
+
+      <section id="writer" class="page panel">
+        <h2>كاتب SEO الذكي</h2>
+        <p>جهّز بيانات المنتج التي تريد كتابة محتوى محسّن لها.</p>
+        <div class="field">
+          <label>اسم المنتج أو الكلمة المفتاحية</label>
+          <input placeholder="مثال: جهاز قياس السكر">
+        </div>
+        <div class="field">
+          <label>معلومات إضافية عن المنتج</label>
+          <textarea placeholder="اكتب أهم مميزات المنتج..."></textarea>
+        </div>
+        <button class="primary" onclick="alert('سيتم تفعيل إنشاء المحتوى بالذكاء الاصطناعي لاحقاً')">إنشاء محتوى SEO</button>
+      </section>
+
+      <section id="categories" class="page panel">
+        <h2>تحليل تصنيفات المتجر</h2>
+        <p>ستتيح هذه الصفحة مراجعة عناوين الأقسام والوصف والكلمات المفتاحية وتحسينها.</p>
+        <div class="field">
+          <label>اسم التصنيف</label>
+          <input placeholder="مثال: أجهزة طبية">
+        </div>
+        <div class="field">
+          <label>وصف التصنيف</label>
+          <textarea placeholder="أدخل وصف التصنيف..."></textarea>
+        </div>
+        <button class="primary" onclick="alert('سيتم تفعيل تحليل التصنيفات لاحقاً')">تحليل التصنيف</button>
+      </section>
+
+      <section id="settings" class="page panel">
+        <h2>الإعدادات</h2>
+        <p>إعدادات اللغة وربط متجر سلة والاشتراك ستضاف في المراحل القادمة.</p>
+      </section>
+
+      <div class="footer">Smart SEO © 2026 — جميع الحقوق محفوظة</div>
+    </div>
+  </main>
+</div>
+
+<script>
+function showPage(page){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('.nav').forEach(el=>el.classList.remove('active'));
+  const target=document.getElementById(page);
+  if(target) target.classList.add(page==='home'?'':'show');
+  const nav=document.querySelector('.nav[data-page="'+page+'"]');
+  if(nav) nav.classList.add('active');
+  document.getElementById('sidebar').classList.remove('open');
+}
+document.querySelectorAll('.nav').forEach(item=>{
+  item.addEventListener('click',()=>showPage(item.dataset.page));
+});
+function toggleMenu(){
+  document.getElementById('sidebar').classList.toggle('open');
+}
+function demoAnalysis(){
+  const name=document.getElementById('productName').value.trim();
+  if(!name){
+    alert('من فضلك اكتب اسم المنتج أولاً');
+    return;
+  }
+  document.getElementById('analysisResult').style.display='block';
+}
+</script>
+</body>
+</html>
